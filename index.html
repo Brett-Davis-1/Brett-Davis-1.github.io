@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Projects & Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #EDEAE2;
+      --ink: #1A1916;
+      --ink-muted: #6B6860;
+      --ink-faint: #A8A49D;
+      --accent: #C84B2F;
+      --accent-soft: #F4E8E4;
+      --border: rgba(26,25,22,0.12);
+      --card-bg: #FDFCF9;
+      --tag-bg: #E8E4DC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 7rem 2rem 5rem;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      margin-top: 1.75rem;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: #333; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink-muted); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── SECTION ── */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── PROJECTS GRID ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .project-card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: background 0.15s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-card:hover { background: #fff; }
+    .project-icon {
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .project-category {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0.5rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--ink-muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    .project-link {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .project-link::after { content: '→'; }
+
+    /* ── BLOG ── */
+    .blog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .blog-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2rem;
+      padding: 1.25rem 1.75rem;
+      background: var(--card-bg);
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .blog-item:last-child { border-bottom: none; }
+    .blog-item:hover { background: #fff; }
+    .blog-item-title {
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .blog-item-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .about-text {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+    .about-text p + p { margin-top: 1rem; }
+    .about-text a { color: var(--accent); text-decoration: none; }
+    .about-text a:hover { text-decoration: underline; }
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+    }
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .contact-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 620px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .blog-item { flex-direction: column; gap: 0.25rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">your.name</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">Engineer · Builder · Writer</p>
+    <h1>I build tools that make <em>hard things</em> easier.</h1>
+    <p class="hero-sub">
+      From linear optimization scripts to Excel utilities and beyond —
+      a collection of projects, ideas, and writing.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Browse projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <!-- Excel Tools -->
+      <a class="project-card" href="#">
+        <div class="project-icon">📊</div>
+        <p class="project-category">Excel · Automation</p>
+        <h2 class="project-title">Excel Toolkit</h2>
+        <p class="project-desc">A set of spreadsheet tools for automating repetitive analysis, data cleaning, and reporting workflows.</p>
+        <div class="project-tags">
+          <span class="tag">VBA</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Automation</span>
+        </div>
+        <span class="project-link">View project</span>
+      </a>
+
+      <!-- Optimization -->
+      <a class="project-card" href="#">
+        <div class="project-icon">⚙️</div>
+        <p class="project-category">Math · Scripting</p>
+        <h2 class="project-title">Optimization Scripts</h2>
+        <p class="project-desc">Linear and integer optimization scripts for scheduling, resource allocation, and logistics problems.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PuLP</span>
+          <span class="tag">Operations Research</span>
+        </div>
+        <span class="project-link">View project</span>
+      </a>
+
+      <!-- Inventions -->
+      <a class="project-card" href="#">
+        <div class="project-icon">💡</div>
+        <p class="project-category">Hardware · Ideas</p>
+        <h2 class="project-title">Inventions</h2>
+        <p class="project-desc">Physical prototypes and hardware concepts — sketches, CAD models, and build logs.</p>
+        <div class="project-tags">
+          <span class="tag">Prototyping</span>
+          <span class="tag">CAD</span>
+        </div>
+        <span class="project-link">View project</span>
+      </a>
+
+      <!-- Add more project cards as needed -->
+      <a class="project-card" href="#">
+        <div class="project-icon">🔬</div>
+        <p class="project-category">Research · Tools</p>
+        <h2 class="project-title">Your Next Project</h2>
+        <p class="project-desc">Add your own project here — just copy a card block and update the content.</p>
+        <div class="project-tags">
+          <span class="tag">Tag</span>
+          <span class="tag">Tag</span>
+        </div>
+        <span class="project-link">View project</span>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <p class="section-label">Writing</p>
+    <div class="blog-list">
+      <a class="blog-item" href="#">
+        <span class="blog-item-title">Why linear programming is underused in everyday decisions</span>
+        <span class="blog-item-date">Jan 2025</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-item-title">Building Excel tools people actually want to use</span>
+        <span class="blog-item-date">Nov 2024</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-item-title">How I prototype hardware ideas quickly and cheaply</span>
+        <span class="blog-item-date">Sep 2024</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-item-title">Add your next post title here</span>
+        <span class="blog-item-date">Month Year</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a builder with a background in [your background here]. I spend my time working on tools that solve real problems — whether that's an Excel macro that saves hours of manual work or a Python script that finds the optimal solution to a logistics puzzle.</p>
+        <p>When I'm not writing code, I'm writing about ideas — curious about the intersection of engineering, math, and design.</p>
+        <p>Based in Rochester, MN. Open to collaborations and interesting conversations. <a href="mailto:you@email.com">Say hello →</a></p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">12+</div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Active tool categories</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Problems worth solving</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-row">
+      <a href="mailto:you@email.com" class="btn btn-primary">Email me</a>
+      <a href="https://github.com/yourusername" class="btn btn-ghost" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/yourprofile" class="btn btn-ghost" target="_blank">LinkedIn</a>
+    </div>
+    <p class="contact-note">I read every message. Response time: usually within a few days.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2025 Your Name</span>
+    <span class="footer-copy">Built with HTML · Hosted on GitHub Pages</span>
+  </footer>
+
+</body>
+</html>
